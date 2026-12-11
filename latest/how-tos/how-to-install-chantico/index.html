@@ -23,29 +23,29 @@ helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico
     <meta itemprop="name" content="How to install Chantico :: Chantico">
     <meta itemprop="description" content="Installation of Chantico from OCI Registry The easiest option to install Chantico into your k8s cluster is by using the helm package from the OCI Registry.
 helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace # Latest version The command above installs the latest version of Chantico. See available chart versions. Also check out the releases or the changelog on the documentation website for the list of changes throughout the version history.">
-    <meta itemprop="wordCount" content="780">
+    <meta itemprop="wordCount" content="1241">
     <title>How to install Chantico :: Chantico</title>
-    <link href="../../images/favicon.png?1796911664" rel="icon" type="image/png">
-    <link href="../../css/auto-complete/auto-complete.min.css?1796911664" rel="stylesheet">
-    <script src="../../js/auto-complete/auto-complete.min.js?1796911664" defer></script>
-    <script src="../../js/search-lunr.min.js?1796911664" defer></script>
-    <script src="../../js/search.min.js?1796911664" defer></script>
+    <link href="../../images/favicon.png?1796977188" rel="icon" type="image/png">
+    <link href="../../css/auto-complete/auto-complete.min.css?1796977188" rel="stylesheet">
+    <script src="../../js/auto-complete/auto-complete.min.js?1796977188" defer></script>
+    <script src="../../js/search-lunr.min.js?1796977188" defer></script>
+    <script src="../../js/search.min.js?1796977188" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="../../searchindex.en.js?1796911664";
+      window.relearn.index_js_url="../../searchindex.en.js?1796977188";
     </script>
-    <script src="../../js/lunr/lunr.min.js?1796911664" defer></script>
-    <script src="../../js/lunr/lunr.stemmer.support.min.js?1796911664" defer></script>
-    <script src="../../js/lunr/lunr.multi.min.js?1796911664" defer></script>
-    <script src="../../js/lunr/lunr.en.min.js?1796911664" defer></script>
+    <script src="../../js/lunr/lunr.min.js?1796977188" defer></script>
+    <script src="../../js/lunr/lunr.stemmer.support.min.js?1796977188" defer></script>
+    <script src="../../js/lunr/lunr.multi.min.js?1796977188" defer></script>
+    <script src="../../js/lunr/lunr.en.min.js?1796977188" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['en'];
     </script>
-    <link href="../../fonts/fontawesome/css/all.min.css?1796911664" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../fonts/fontawesome/css/all.min.css?1796911664" rel="stylesheet"></noscript>
-    <link href="../../css/perfect-scrollbar/perfect-scrollbar.min.css?1796911664" rel="stylesheet">
-    <link href="../../css/theme.min.css?1796911664" rel="stylesheet">
-    <link href="../../css/format-html.min.css?1796911664" rel="stylesheet" id="R-format-style">
+    <link href="../../fonts/fontawesome/css/all.min.css?1796977188" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../fonts/fontawesome/css/all.min.css?1796977188" rel="stylesheet"></noscript>
+    <link href="../../css/perfect-scrollbar/perfect-scrollbar.min.css?1796977188" rel="stylesheet">
+    <link href="../../css/theme.min.css?1796977188" rel="stylesheet">
+    <link href="../../css/format-html.min.css?1796977188" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -94,7 +94,7 @@ helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico
       window.relearn.initVariant();
       window.relearn.markVariant();
     </script>
-    <link href="../../css/custom.css?1796911664" rel="stylesheet">
+    <link href="../../css/custom.css?1796977188" rel="stylesheet">
   </head>
   <body class="mobile-support html" data-origin="/how-tos/how-to-install-chantico/index.html">
     <div id="R-body" class="default-animation">
@@ -117,10 +117,15 @@ helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico
     <li><a href="#prometheus-operator-dependency">Prometheus Operator dependency</a></li>
     <li><a href="#using-an-alternative-storage-class">Using an alternative storage class</a>
       <ul>
+        <li><a href="#global-parameters">Global parameters</a></li>
+        <li><a href="#image-parameters">Image parameters</a></li>
         <li><a href="#victoriametrics-storage">VictoriaMetrics storage</a></li>
+        <li><a href="#prometheus-storage">Prometheus storage</a></li>
         <li><a href="#multi-node-clusters">Multi-node clusters</a></li>
       </ul>
     </li>
+    <li><a href="#exposing-services-with-the-gateway-api">Exposing services with the Gateway API</a></li>
+    <li><a href="#exposing-services-with-an-ingress">Exposing services with an Ingress</a></li>
     <li><a href="#watching-resources-in-different-namespaces">Watching resources in different namespaces</a></li>
     <li><a href="#getting-started-with-the-deployed-chantico">Getting started with the deployed Chantico</a>
       <ul>
@@ -137,10 +142,10 @@ helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico
           </ol>
           <div class="topbar-area topbar-area-end" data-area="end">
             <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
-<span class="btn cstyle button link noborder notitle interactive"><a href="../../how-tos/how-to-create-new-resources/" title="How to create new resources (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../how-tos/how-to-setup-the-local-development-environment/" title="How to set-up the local development environment (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
             </div>
             <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
-<span class="btn cstyle button link noborder notitle interactive"><a href="../../how-tos/how-to-register-a-physical-snmp-device/" title="How to register a physical snmp device (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../how-tos/how-to-run-the-mock-snmp-device/" title="How to run the mock snmp device (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
             </div>
             <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
 <span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
@@ -171,7 +176,7 @@ helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico
 <p>The command above installs the latest version of Chantico. See available <a href="https://github.com/chantico-project/chantico/pkgs/container/charts%2Fchantico" rel="external">chart versions</a>. Also check out the <a href="https://github.com/chantico-project/chantico/releases" rel="external">releases</a> or the <a href="../../technical/changelog/">changelog</a> on the documentation website for the list of changes throughout the version history.</p>
 </li>
 <li>
-<p>Inspect the <a href="https://github.com/chantico-project/chantico/blob/main/chart/values.yaml" rel="external">values.yaml</a> file to see what parameters can be provided. For example, excluding the Chantico controller from the installation can be done with <code>--set controller.include=false</code>.</p>
+<p>Inspect the <a href="https://github.com/chantico-project/chantico/blob/main/chart/values.yaml" rel="external">values.yaml</a> file to see what parameters can be provided. For example, excluding the Chantico controller from the installation can be done with <code>--set controller.enabled=false</code>.</p>
 </li>
 </ul>
 <h2 id="upgrading-using-oci-registry">Upgrading using OCI Registry<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
@@ -186,24 +191,60 @@ helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico
 <p>The Chantico chart creates two persistent volumes:</p>
 <ul>
 <li><code>pvc</code>: claim with data shared by the controller, SNMP generator jobs, filebrowser and Prometheus.</li>
-<li><code>victoriaMetrics.pvc</code>: settings of the claim template of the VictoriaMetrics StatefulSet.</li>
+<li><code>victoriaMetrics.persistence</code>: settings of the claim template of the VictoriaMetrics StatefulSet.</li>
 </ul>
-<p>By default, both claims use the default storage class of the cluster. Override <code>storageClassName</code> when installing or upgrading Chantico. Each block also accepts <code>storage</code>, <code>accessModes</code> and <code>volumeName</code>.</p>
+<p>By default, both claims use the default storage class of the cluster. Override <code>storageClass</code> when installing or upgrading Chantico. Each block also accepts <code>size</code>, <code>accessModes</code> and <code>volumeName</code>.</p>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace <span class="se">\
-</span></span></span><span class="line"><span class="cl">  --set pvc.storageClassName<span class="o">=</span><span class="s2">&#34;STORAGE_CLASS_NAME&#34;</span></span></span></code></pre></div>
-<p>The shared claim name is configured with <code>persistentVolumeClaimName</code>. To use an existing claim, set its name and disable creation with <code>pvc.include=false</code>. Disabling creation does not disable the volume mount.</p>
+</span></span></span><span class="line"><span class="cl">  --set persistence.storageClass<span class="o">=</span><span class="s2">&#34;STORAGE_CLASS_NAME&#34;</span></span></span></code></pre></div>
+<p>The shared claim name is configured with <code>global.persistentVolumeClaimName</code>. To use an existing claim, set its name and disable creation with <code>persistence.enabled=false</code>.</p>
+<h3 id="global-parameters">Global parameters<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>The <code>global</code> section applies to all Chantico components:</p>
+<ul>
+<li><code>global.imageRegistry</code> replaces the registry host of all image repositories, for example to use a mirror of the images in a private registry.</li>
+<li><code>global.imagePullSecrets</code> lists the names of the secrets used to pull images from a private registry.</li>
+<li><code>global.defaultStorageClass</code> is used by the claims that do not set a <code>storageClass</code> of their own.</li>
+</ul>
+<h3 id="image-parameters">Image parameters<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Each component has an <code>image</code> block with <code>registry</code>, <code>repository</code>, <code>tag</code>, <code>digest</code>, <code>pullPolicy</code> and <code>pullSecrets</code>. A non-empty <code>digest</code> is used instead of the <code>tag</code>. Pull secrets from <code>global.imagePullSecrets</code> are combined with the ones of the component. <code>global.imageRegistry</code>, when set, takes precedence over the <code>registry</code> of each component. The <code>initImage</code> of <code>filebrowser</code> and the <code>vmalert</code> image of <code>victoriaMetrics</code> are configured the same way.</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --set controller.image.digest<span class="o">=</span><span class="s2">&#34;sha256:DIGEST&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --set controller.image.pullSecrets<span class="o">[</span>0<span class="o">]=</span><span class="s2">&#34;controller-pull-secret&#34;</span></span></span></code></pre></div>
 <h3 id="victoriametrics-storage">VictoriaMetrics storage<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
-<p>VictoriaMetrics runs as a StatefulSet that creates its own claim, <code>chantico-volume-mount-chantico-victoriametrics-0</code>, from a claim template. Set a different storage class or size with <code>victoriaMetrics.pvc</code>.</p>
+<p>VictoriaMetrics runs as a StatefulSet that creates its own claim, <code>chantico-volume-mount-chantico-victoriametrics-0</code>, from a claim template. Set a different storage class or size with <code>victoriaMetrics.persistence</code>.</p>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace <span class="se">\
-</span></span></span><span class="line"><span class="cl">  --set victoriaMetrics.pvc.storageClassName<span class="o">=</span><span class="s2">&#34;STORAGE_CLASS_NAME&#34;</span> <span class="se">\
-</span></span></span><span class="line"><span class="cl">  --set victoriaMetrics.pvc.storage<span class="o">=</span><span class="s2">&#34;10Gi&#34;</span></span></span></code></pre></div>
-<p>To bind the claim to a specific existing volume, set <code>victoriaMetrics.pvc.volumeName</code>. The claim is not removed when the StatefulSet or release is deleted, so VictoriaMetrics data is kept. VictoriaMetrics stores its data in the <code>victoria-metrics/</code> directory of its claim.</p>
+</span></span></span><span class="line"><span class="cl">  --set victoriaMetrics.persistence.storageClass<span class="o">=</span><span class="s2">&#34;STORAGE_CLASS_NAME&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --set victoriaMetrics.persistence.size<span class="o">=</span><span class="s2">&#34;10Gi&#34;</span></span></span></code></pre></div>
+<p>Set <code>victoriaMetrics.persistence.enabled=false</code> to use an <code>emptyDir</code> instead, which is cleared on restart. The claim is not removed when the StatefulSet or release is deleted, so VictoriaMetrics data is kept. VictoriaMetrics stores its data in the <code>victoria-metrics/</code> directory of its claim.</p>
 <p>You can list the storage classes available on your cluster with kubectl.</p>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl get storageclass</span></span></code></pre></div>
+<h3 id="prometheus-storage">Prometheus storage<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Prometheus stores its timeseries database on a claim created by the Prometheus Operator from <code>prometheus.persistence</code>, so the data survives pod restarts.</p>
+<p>Set a different storage class or size with <code>prometheus.persistence.storageClass</code> and <code>prometheus.persistence.size</code>.</p>
+<p>Using Prometheus without an attached claim is also possible, by using <code>prometheus.persistence.enabled=false</code>, which then falls back to an <code>emptyDir</code> that is cleared on restart.</p>
 <h3 id="multi-node-clusters">Multi-node clusters<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <p>With the default <code>ReadWriteOnce</code> access mode, the shared volume can only be attached to one node. The chart and the controller therefore schedule all pods that use it, including SNMP generator jobs and Prometheus, on the same node. Required pod affinity selects pods using the same claim in the same namespace and uses <code>kubernetes.io/hostname</code> as the topology key.</p>
 <p>VictoriaMetrics has its own claim and no affinity to the shared volume, so it can run on a different node.</p>
-<p>Use a CSI storage class for multi-node deployments. The chart&rsquo;s optional <code>hostPath</code> PV remains intended for single-node development.</p>
+<p>Use a CSI storage class for multi-node deployments. The <code>hostPath</code> PV is not part of the chart; it only exists in the local development environment (<code>dev/k8s/pv.yaml</code>).</p>
+<h2 id="exposing-services-with-the-gateway-api">Exposing services with the Gateway API<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The chart can expose Grafana, the filebrowser and the visualisation webapp through <a href="https://gateway-api.sigs.k8s.io/" rel="external">Gateway API</a> <code>HTTPRoute</code> resources. This requires a cluster with the Gateway API CRDs and a <code>Gateway</code>. Routes are only rendered when <code>gateway.enabled=true</code> and the <code>gateway.networking.k8s.io/v1</code> API is available.</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">helm upgrade --install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --set gateway.enabled<span class="o">=</span><span class="nb">true</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --set gateway.parentRefs<span class="o">[</span>0<span class="o">]</span>.name<span class="o">=</span>my-gateway <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --set gateway.parentRefs<span class="o">[</span>0<span class="o">]</span>.namespace<span class="o">=</span>gateway-system <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --set gateway.hostnames<span class="o">[</span>0<span class="o">]=</span>chantico.example.com</span></span></code></pre></div>
+<p>Each service is routed on a path prefix configured in <code>gateway.routes.&lt;name&gt;.path</code> and can be switched off with <code>gateway.routes.&lt;name&gt;.enabled=false</code>. The filebrowser is started with a matching base URL. Grafana must be configured to serve from its sub path, for example with <code>--set 'kube-prometheus-stack.grafana.grafana\.ini.server.root_url=http://localhost:8080/grafana/'</code> and <code>--set 'kube-prometheus-stack.grafana.grafana\.ini.server.serve_from_sub_path=true'</code>.</p>
+<p>Prometheus and VictoriaMetrics can be routed as well (<code>gateway.routes.prometheus</code> and <code>gateway.routes.victoriaMetrics</code>, both disabled by default). They have no authentication and they do not work from a sub path, so they require a dedicated hostname:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">  --set gateway.routes.prometheus.enabled<span class="o">=</span><span class="nb">true</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --set gateway.routes.prometheus.hostnames<span class="o">[</span>0<span class="o">]=</span>prometheus.example.com</span></span></code></pre></div>
+<h2 id="exposing-services-with-an-ingress">Exposing services with an Ingress<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Alternatively, the same services can be exposed through an <a href="https://kubernetes.io/docs/concepts/services-networking/ingress/" rel="external">Ingress</a>, with one Ingress per route. Ingresses are only rendered when <code>ingress.enabled=true</code>. Set <code>ingress.className</code> to the IngressClass of your ingress controller and optionally add TLS:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">helm upgrade --install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --set ingress.enabled<span class="o">=</span><span class="nb">true</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --set ingress.className<span class="o">=</span>nginx <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --set ingress.hostnames<span class="o">[</span>0<span class="o">]=</span>chantico.example.com <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --set ingress.tls<span class="o">[</span>0<span class="o">]</span>.hosts<span class="o">[</span>0<span class="o">]=</span>chantico.example.com <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --set ingress.tls<span class="o">[</span>0<span class="o">]</span>.secretName<span class="o">=</span>chantico-tls</span></span></code></pre></div>
+<p>Routes are configured in <code>ingress.routes.&lt;name&gt;</code> in the same way as <code>gateway.routes</code>, including their path prefix, <code>enabled</code> flag and <code>hostnames</code>. Grafana, the filebrowser base URL and the restrictions for Prometheus and VictoriaMetrics apply as described above. A TLS entry is added to a route&rsquo;s Ingress only when one of its hosts matches the route hostnames.</p>
 <h2 id="watching-resources-in-different-namespaces">Watching resources in different namespaces<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <p>By default, the Chantico controller manages resources in the namespace it is deployed in.
 If you want it to watch resources in a different namespace, you can override the <code>controller.watchNamespace</code> value when installing or upgrading Chantico. You can set this value to a single namespace or to an asterisk to give access to the managed resources in all namespaces.</p>
@@ -274,16 +315,17 @@ If you want it to watch resources in a different namespace, you can override the
           <ul class="enlarge morespace collapsible-menu">
             <li class="" data-nav-id="/releases/index.html"><a class="padding" href="../../releases/">Releases</a></li>
             <li class="parent " data-nav-id="/how-tos/index.html"><a class="padding default-animation" href="../../how-tos/">How to(s)</a><ul id="R-subsections-4b5edafe66bdd2f06bdf218336298eaa" class="collapsible-menu">
-            <li class="" data-nav-id="/how-tos/how-to-create-new-resources/index.html"><a class="padding" href="../../how-tos/how-to-create-new-resources/">How to create new resources</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-setup-the-local-development-environment/index.html"><a class="padding" href="../../how-tos/how-to-setup-the-local-development-environment/">How to set-up the local development environment</a></li>
             <li class="active " data-nav-id="/how-tos/how-to-install-chantico/index.html"><a class="padding" href="../../how-tos/how-to-install-chantico/">How to install Chantico</a></li>
-            <li class="" data-nav-id="/how-tos/how-to-register-a-physical-snmp-device/index.html"><a class="padding" href="../../how-tos/how-to-register-a-physical-snmp-device/">How to register a physical snmp device</a></li>
-            <li class="" data-nav-id="/how-tos/how-to-register-an-snmp-device-type/index.html"><a class="padding" href="../../how-tos/how-to-register-an-snmp-device-type/">How to register an SNMP device type</a></li>
-            <li class="" data-nav-id="/how-tos/how-to-register-data-center-resources/index.html"><a class="padding" href="../../how-tos/how-to-register-data-center-resources/">How to register data center resources</a></li>
-            <li class="" data-nav-id="/how-tos/how-to-run-a-stress-test/index.html"><a class="padding" href="../../how-tos/how-to-run-a-stress-test/">How to run a stress test</a></li>
             <li class="" data-nav-id="/how-tos/how-to-run-the-mock-snmp-device/index.html"><a class="padding" href="../../how-tos/how-to-run-the-mock-snmp-device/">How to run the mock snmp device</a></li>
             <li class="" data-nav-id="/how-tos/how-to-run-the-mock-prometheus-exporter/index.html"><a class="padding" href="../../how-tos/how-to-run-the-mock-prometheus-exporter/">How to run the VM Attribution mock</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-register-an-snmp-device-type/index.html"><a class="padding" href="../../how-tos/how-to-register-an-snmp-device-type/">How to register an SNMP device type</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-register-a-physical-snmp-device/index.html"><a class="padding" href="../../how-tos/how-to-register-a-physical-snmp-device/">How to register a physical snmp device</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-register-data-center-resources/index.html"><a class="padding" href="../../how-tos/how-to-register-data-center-resources/">How to register data center resources</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-attribute-energy-to-a-virtual-machine/index.html"><a class="padding" href="../../how-tos/how-to-attribute-energy-to-a-virtual-machine/">How to attribute energy to a virtual machine</a></li>
             <li class="" data-nav-id="/how-tos/how-to-run-webapp/index.html"><a class="padding" href="../../how-tos/how-to-run-webapp/">How to run the webapp</a></li>
-            <li class="" data-nav-id="/how-tos/how-to-setup-the-local-development-environment/index.html"><a class="padding" href="../../how-tos/how-to-setup-the-local-development-environment/">How to set-up the local development environment</a></li></ul></li>
+            <li class="" data-nav-id="/how-tos/how-to-run-a-stress-test/index.html"><a class="padding" href="../../how-tos/how-to-run-a-stress-test/">How to run a stress test</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-create-new-custom-resource-definitions/index.html"><a class="padding" href="../../how-tos/how-to-create-new-custom-resource-definitions/">How to create new custom resource definitions</a></li></ul></li>
             <li class="" data-nav-id="/roadmap/index.html"><a class="padding default-animation" href="../../roadmap/">Roadmap</a><ul id="R-subsections-f939c3a1d667647bd0f79ce76e2fcdc8" class="collapsible-menu"></ul></li>
             <li class="" data-nav-id="/technical/index.html"><a class="padding default-animation" href="../../technical/">Technical documentation</a><ul id="R-subsections-89088df538d3ce442b836678a791ca12" class="collapsible-menu"></ul></li>
           </ul>
@@ -320,8 +362,8 @@ If you want it to watch resources in a different namespace, you can override the
 </div>
       </div>
     </aside>
-    <script src="../../js/perfect-scrollbar/perfect-scrollbar.min.js?1796911664" defer></script>
-    <script src="../../js/theme.min.js?1796911664" defer></script>
+    <script src="../../js/perfect-scrollbar/perfect-scrollbar.min.js?1796977188" defer></script>
+    <script src="../../js/theme.min.js?1796977188" defer></script>
     <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
   </body>
 </html>

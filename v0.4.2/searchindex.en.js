@@ -1,8 +1,8 @@
 var relearn_searchindex = [
   {
     "breadcrumb": "Chantico",
-    "content": "Latest Chantico documentation\nVersion Release Source Documentation v0.4.2 release source docs v0.4.1 release source not built v0.4.0 release source not built v0.3.0 release source not built v0.2.3 release source not built v0.2.2 release source not built v0.2.1 release source not built v0.2.0 release source docs v0.1.0 release source not built v0.0.1 release source docs",
-    "description": "Latest Chantico documentation\nVersion Release Source Documentation v0.4.2 release source docs v0.4.1 release source not built v0.4.0 release source not built v0.3.0 release source not built v0.2.3 release source not built v0.2.2 release source not built v0.2.1 release source not built v0.2.0 release source docs v0.1.0 release source not built v0.0.1 release source docs",
+    "content": "Latest Chantico documentation\nVersion Release Source Documentation v0.4.2 release source docs v0.4.1 release source docs v0.4.0 release source docs v0.3.0 release source docs v0.2.3 release source docs v0.2.2 release source docs v0.2.1 release source docs v0.2.0 release source docs v0.1.0 release source docs v0.0.1 release source docs",
+    "description": "Latest Chantico documentation\nVersion Release Source Documentation v0.4.2 release source docs v0.4.1 release source docs v0.4.0 release source docs v0.3.0 release source docs v0.2.3 release source docs v0.2.2 release source docs v0.2.1 release source docs v0.2.0 release source docs v0.1.0 release source docs v0.0.1 release source docs",
     "tags": [],
     "title": "Releases",
     "uri": "/releases/index.html"
